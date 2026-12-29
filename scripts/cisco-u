@@ -1,0 +1,11 @@
+#!/usr/bin/env bash
+# Wrapper: use the venv installed by setup.sh if present, else system python3.
+set -euo pipefail
+
+HERE="$(cd "$(dirname "$0")" && pwd)"
+VENV="${CISCO_U_HOME:-$HOME/.cisco-u-solver}/venv"
+
+if [ -x "$VENV/bin/python" ]; then
+  exec "$VENV/bin/python" "$HERE/cisco_u.py" "$@"
+fi
+exec python3 "$HERE/cisco_u.py" "$@"

@@ -48,9 +48,9 @@
 - After finishing, the report has a **Retake Assessment** button and a **Return to Learning Path Overview** link.
 - Attempt 2 reshuffles questions and can draw different questions from the same bank; match by stem text and option text, not index.
 
-## Ardia / AppleScript notes
+## Browser automation notes
 
-- Ardia dictionary: `/Applications/Ardia.app/Contents/Resources/Ardia.sdef`.
-- `focus profile "Work"` first, then find the tab by URL substring and `focus t` before `execute t javascript ...`; otherwise you get "The tab hasn't loaded yet; focus it first."
-- `execute` returns the JS value; synchronous `XMLHttpRequest` works for same-origin GETs.
-- To catch responses, wrap `window.fetch` and `XMLHttpRequest.prototype.send` before starting the attempt. Keep the buffer bounded (last 40 calls) and detect a new response by response `id`, not by count.
+- The CLI uses Playwright with a persistent context (`launch_persistent_context`), so the sign-in cookie survives between runs.
+- `page.evaluate` with `fetch(..., {credentials: 'include'})` against the absolute API URL reads `course_runs/1` from inside the signed-in page.
+- Radio and checkbox inputs are visually hidden (`sr-only`) behind labels; clicking them via `element.click()` inside `page.evaluate` works across Chromium, Firefox and WebKit.
+- After each submission, wait for the `<h1>` to change to the next `Question N` or `Score Report` before continuing.
